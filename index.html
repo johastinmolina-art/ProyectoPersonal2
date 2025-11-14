@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Personal - Jeisson Johastin Chinga Molina</title>
+  
+  <style>
+    /* ------------------------------------------------ */
+    /* ======= ESTILOS GENERALES Y DE ESTRUCTURA ======= */
+    /* ------------------------------------------------ */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      /* Fondo general de la página */
+      background: linear-gradient(120deg, #232526, #414345); 
+      color: #fff;
+      overflow-x: hidden;
+      transition: background 0.5s ease-in-out;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ESTILOS FIJOS DEL HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.7);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, transform 0.4s ease;
+      animation: slideDown 0.7s ease forwards;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .top-bar {
+      background: linear-gradient(to right, #000000d9, #1c1c1cd9);
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .top-bar h1 {
+      color: #ffca28;
+      font-size: 1.8em;
+      margin: 0;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      text-align: center;
+      padding: 10px 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    nav a {
+      color: #f5f5f5;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 1.1em;
+      transition: color 0.3s, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffca28;
+      transform: scale(1.1);
+    }
+
+    /* CONTENEDOR DE MONTAJE DE REACT */
+    #root {
+      display: flex;
+      flex-direction: column;
+      flex: 1; 
+    }
+
+    /* CONTENEDOR PRINCIPAL DEL CONTENIDO DINÁMICO */
+    main {
+      flex: 1;
+      margin-top: 140px; 
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 140px - 70px); 
+    }
+
+    /* CAJA TRANSLÚCIDA DEL CONTENIDO */
+    .contenido {
+      max-width: 900px;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .contenido.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PIE DE PÁGINA (FOOTER) */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      color: #bbb;
+      font-size: 0.9em;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      margin-top: auto; 
+    }
+
+    /* ESTILOS DE INICIO (PERFIL) */
+    .perfil {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .perfil img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid #ffca28;
+      box-shadow: 0 0 20px rgba(255, 202, 40, 0.6);
+      object-fit: cover;
+      margin-bottom: 25px;
+      transition: transform 0.3s, opacity 0.5s ease;
+      opacity: 1;
+    }
+
+    .perfil img:hover {
+      transform: scale(1.05);
+    }
+
+    .perfil .texto {
+      max-width: 700px;
+      line-height: 1.8;
+      font-size: 1.1em;
+      color: #fff;
+    }
+    
+    /* ESTILOS CONSOLIDADOS DE SECCIONES */
+    .blog-fondo {
+      min-height: 100%;
+    }
+
+    .blog-fondo h2, .blog-fondo article h2 {
+      text-align: center;
+      color: #ffca28;
+    }
+
+    .blog-fondo article {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+
+    .contenido a {
+      color: #ffca28; 
+      text-decoration: none;
+    }
+
+    .contenido a:hover {
+      text-decoration: underline;
+    }
+
+    .contenido ul {
+      line-height: 1.8;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar h1 { font-size: 1.4em; }
+      nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 1em;
+      }
+      .perfil img {
+        width: 150px;
+        height: 150px;
+      }
+      .perfil .texto {
+        font-size: 1em;
+        padding: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="root"></div> 
+
+  <script type="module" src="/src/main.jsx"></script>
+
+</body>
+</html>
